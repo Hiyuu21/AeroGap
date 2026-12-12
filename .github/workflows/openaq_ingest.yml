@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     # GitHub Actions schedules are approximate; this runs around once per hour.
-    - cron: "17 * * * *"
+    - cron: "23 * * * *"
 
 permissions:
   contents: write
@@ -25,7 +25,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.12"
 
       - name: Pull recent OpenAQ hourly data
         env:
