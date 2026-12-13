@@ -1,0 +1,63 @@
+{
+  "retrieved_at_utc": "2026-12-13T13:00:42+00:00",
+  "location_id": "6308396",
+  "sensor": {
+    "id": 15956119,
+    "name": "pm25 \u00b5g/m\u00b3",
+    "parameter": {
+      "id": 2,
+      "name": "pm25",
+      "units": "\u00b5g/m\u00b3",
+      "displayName": "PM2.5"
+    },
+    "datetimeFirst": {
+      "utc": "2026-04-15T02:00:00Z",
+      "local": "2026-04-15T10:00:00+08:00"
+    },
+    "datetimeLast": {
+      "utc": "2026-12-10T11:00:00Z",
+      "local": "2026-12-10T19:00:00+08:00"
+    },
+    "coverage": {
+      "expectedCount": 1,
+      "expectedInterval": "01:00:00",
+      "observedCount": 337,
+      "observedInterval": "337:00:00",
+      "percentComplete": 33700.0,
+      "percentCoverage": 33700.0,
+      "datetimeFrom": {
+        "utc": "2026-04-15T02:00:00Z",
+        "local": "2026-04-15T10:00:00+08:00"
+      },
+      "datetimeTo": {
+        "utc": "2026-12-10T11:00:00Z",
+        "local": "2026-12-10T19:00:00+08:00"
+      }
+    },
+    "latest": {
+      "datetime": {
+        "utc": "2026-12-10T11:00:00Z",
+        "local": "2026-12-10T19:00:00+08:00"
+      },
+      "value": 7.9,
+      "coordinates": {
+        "latitude": 2.9785511223627714,
+        "longitude": 101.71745723362872
+      }
+    },
+    "summary": {
+      "min": 0.0,
+      "q02": null,
+      "q25": null,
+      "median": null,
+      "q75": null,
+      "q98": null,
+      "max": 55.4,
+      "avg": 3.0333333333333337,
+      "sd": 2.608320021265285
+    }
+  },
+  "start_utc": "2026-12-11T13:00:42+00:00",
+  "end_utc": "2026-12-13T13:00:42+00:00",
+  "results": []
+}
