@@ -212,3 +212,4 @@ location_id,sensor_id,sensor_name,parameter,units,datetime_utc,value,source
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2026-12-18T01:00:00Z,29.8,OpenAQ v3 /hours
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2026-12-18T02:00:00Z,32.1,OpenAQ v3 /hours
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2026-12-18T03:00:00Z,36.8,OpenAQ v3 /hours
+6551644,17767759,pm25 µg/m³,pm25,µg/m³,2026-12-18T04:00:00Z,28.8,OpenAQ v3 /hours
