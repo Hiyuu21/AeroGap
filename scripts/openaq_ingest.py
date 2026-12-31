@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.openaq.org/v3"
 # DEFAULT_LOCATION_IDS = "6551644,6308396"
-DEFAULT_LOCATION_IDS: "6551644,6308396,3331918,3400978,6488126,6531214" # Updated to include more stations
+DEFAULT_LOCATION_IDS = "6551644,6308396,3331918,3400978,6488126,6531214" # Updated to include more stations
 
 
 def get_json(path: str, api_key: str, params: dict[str, str] | None = None) -> dict:
