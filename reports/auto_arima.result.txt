@@ -1,0 +1,53 @@
+Training rows: 8784
+Val rows: 8760
+Missing values used for training: 0
+Performing stepwise search to minimize aicc
+ ARIMA(0,1,0)(0,0,0)[0] intercept   : AICC=79833.206, Time=0.08 sec
+ ARIMA(1,1,0)(0,0,0)[0] intercept   : AICC=79530.580, Time=0.13 sec
+ ARIMA(0,1,1)(0,0,0)[0] intercept   : AICC=79457.397, Time=0.34 sec
+ ARIMA(0,1,0)(0,0,0)[0]             : AICC=79831.217, Time=0.03 sec
+ ARIMA(1,1,1)(0,0,0)[0] intercept   : AICC=79433.493, Time=0.68 sec
+ ARIMA(2,1,1)(0,0,0)[0] intercept   : AICC=79397.121, Time=0.75 sec
+ ARIMA(2,1,0)(0,0,0)[0] intercept   : AICC=79396.201, Time=0.27 sec
+ ARIMA(3,1,0)(0,0,0)[0] intercept   : AICC=79397.116, Time=0.60 sec
+ ARIMA(3,1,1)(0,0,0)[0] intercept   : AICC=79399.059, Time=0.85 sec
+ ARIMA(2,1,0)(0,0,0)[0]             : AICC=79394.208, Time=0.11 sec
+ ARIMA(1,1,0)(0,0,0)[0]             : AICC=79528.586, Time=0.06 sec
+ ARIMA(3,1,0)(0,0,0)[0]             : AICC=79395.123, Time=0.26 sec
+ ARIMA(2,1,1)(0,0,0)[0]             : AICC=79395.128, Time=0.30 sec
+ ARIMA(1,1,1)(0,0,0)[0]             : AICC=79431.499, Time=0.30 sec
+ ARIMA(3,1,1)(0,0,0)[0]             : AICC=79397.065, Time=0.38 sec
+
+Best model:  ARIMA(2,1,0)(0,0,0)[0]          
+Total fit time: 5.171 seconds
+
+Selected model:
+(2, 1, 0)
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                 8784
+Model:               SARIMAX(2, 1, 0)   Log Likelihood              -39694.103
+Date:                Thu, 31 Dec 2026   AIC                          79394.205
+Time:                        00:50:14   BIC                          79415.447
+Sample:                    01-01-2012   HQIC                         79401.442
+                         - 12-31-2012                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+ar.L1          0.2076      0.003     71.480      0.000       0.202       0.213
+ar.L2         -0.1243      0.002    -82.315      0.000      -0.127      -0.121
+sigma2       492.2888      0.824    597.113      0.000     490.673     493.905
+===================================================================================
+Ljung-Box (L1) (Q):                   0.02   Jarque-Bera (JB):          13032529.49
+Prob(Q):                              0.89   Prob(JB):                         0.00
+Heteroskedasticity (H):               0.51   Skew:                             1.82
+Prob(H) (two-sided):                  0.00   Kurtosis:                       191.68
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+Training time: 5.19 seconds
+
+MAE: 71.06
+RMSE: 111.97

@@ -1,0 +1,129 @@
+
+[9] STATIONARITY DIAGNOSTICS
+Training observations: 17544
+Values used after diagnostic interpolation: 17544
+
+Original PM2.5 series
+ADF statistic = -15.969
+ADF p-value = 0.0000
+p-value < 0.05: Stationary data.
+KPSS statistic = 0.221
+KPSS p-value = 0.1000
+p-value >= 0.05: Stationary data.
+
+First-differenced PM2.5 series
+ADF statistic = -27.614
+ADF p-value = 0.0000
+p-value < 0.05: Stationary data.
+KPSS statistic = 0.003
+KPSS p-value = 0.1000
+p-value >= 0.05: Stationary data.
+
+Daily seasonal difference, lag 24
+ADF statistic = -25.719
+ADF p-value = 0.0000
+p-value < 0.05: Stationary data.
+KPSS statistic = 0.003
+KPSS p-value = 0.1000
+p-value >= 0.05: Stationary data.
+
+Stationarity plot saved to eda_out\stationarity_diagnostics.png
+Rows: 17544  |  2012-01-01 00:00:00 -> 2013-12-31 23:00:00
+Regular hourly grid? missing timestamps: 0, duplicates: 0
+
+[1] MISSING % PER VARIABLE (2012-2013)
+year     0.00
+month    0.00
+day      0.00
+hour     0.00
+pm25     3.25
+DEWP     0.00
+TEMP     0.00
+PRES     0.00
+cbwd     0.00
+Iws      0.00
+Is       0.00
+Ir       0.00
+
+PM2.5 missing % per year:
+ts
+2012    5.57
+2013    0.94
+
+[2] CONTINUOUS GAP LENGTHS (PM2.5, hours)
+gaps: 87 | median 1 h | p90 11 h | longest 127 h | missing hours total 571
+  gaps of    1 h:   62 gaps =  10.9% of missing hours
+  gaps of  2-6 h:   15 gaps =   8.2% of missing hours
+  gaps of 7-24 h:    4 gaps =  10.7% of missing hours
+  gaps of  >24 h:    6 gaps =  70.2% of missing hours
+Longest gaps:
+  2012-12-23 06:00:00  ->  127 h
+  2012-01-14 10:00:00  ->  74 h
+  2012-08-18 11:00:00  ->  74 h
+  2012-07-28 17:00:00  ->  44 h
+  2012-08-11 17:00:00  ->  42 h
+  2012-05-19 20:00:00  ->  40 h
+  2012-11-19 20:00:00  ->  20 h
+  2013-12-29 18:00:00  ->  17 h
+
+[3] SIMULTANEOUS MISSINGNESS
+Only ['pm25'] has missing values here, so there is no co-missingness to analyse in the raw file.
+
+[4] CORRELATION OF EACH VARIABLE AT TIME t WITH PM2.5 AT t+h (pairs where both observed)
+            h=1    h=6   h=24
+DEWP      0.116  0.071 -0.044
+TEMP     -0.161 -0.130 -0.174
+PRES      0.034  0.050  0.173
+Iws      -0.245 -0.220 -0.157
+Is        0.072  0.077  0.048
+Ir       -0.055 -0.062 -0.082
+wind_NE  -0.046 -0.061 -0.022
+wind_NW  -0.234 -0.298 -0.159
+wind_SE   0.131  0.210  0.094
+wind_cv   0.147  0.139  0.087
+pm25_now  0.965  0.738  0.347
+
+[5] AUTOCORRELATION OF PM2.5 (pairs where both observed, no interpolation)
+1      0.965
+2      0.916
+3      0.869
+6      0.738
+12     0.537
+24     0.347
+48     0.120
+168    0.036
+
+NOTE: The forecasting experiment uses pm_lag0, the PM2.5 value at time t. This is valid only when the current PM2.5 observation is available. Missingness-aware experiments must mask or replace this feature when it is missing.
+
+[6] DO WEATHER / CALENDAR VARIABLES IMPROVE PREDICTION?  (train 2012, validation 2013)
+Episode definition: current PM2.5 >= 197 ug/m3 (90th percentile of the training years). Defined from information available at time t, NOT from the target, to avoid a built-in bias.
+ h                    model  MAE all  MAE episode  MAE normal
+ 1 persistence (last value)    13.17        27.92       10.81
+ 1    A: PM2.5 history only    13.51        32.28       10.51
+ 1             B: + weather    13.39        32.42       10.34
+ 1            C: + calendar    13.46        32.57       10.40
+ 1  D: + weather + calendar    13.30        32.36       10.25
+24 persistence (last value)    76.13       173.80       60.37
+24    A: PM2.5 history only    67.98       134.89       57.19
+24             B: + weather    63.20       119.91       54.05
+24            C: + calendar    66.68       132.41       56.08
+24  D: + weather + calendar    64.36       127.48       54.18
+Reading it: compare A vs B vs C vs D at each horizon. A gain from B/C/D = those variables carry information. [8] = the episode vs normal columns.
+
+[7] IS PM2.5 MISSINGNESS RELATED TO TIME, WEATHER OR POLLUTION LEVEL?
+  by hour of day: chi-square p = 0.999  (rate range 2.7%-4.1%)
+  by month: chi-square p = 4.11e-121  (rate range 0.4%-10.1%)
+  by day of week: chi-square p = 4.98e-32  (rate range 1.6%-6.0%)
+  (with ~17.5k rows and block gaps, tiny p-values are common: judge by how much the rates differ)
+  Standardised mean difference of weather (missing vs observed hours):
+    DEWP: +0.03 SD
+    TEMP: -0.17 SD
+    PRES: +0.08 SD
+    Iws: -0.12 SD
+  PM2.5 just BEFORE gaps: median 83; just AFTER: median 77; overall median 71
+  share of gaps that start right after a top-decile reading: 12.6% (10% expected if unrelated)
+  Predicting 'is PM2.5 missing?' from time + weather + last observed PM2.5: raw test AUC = 0.57; direction-adjusted AUC = 0.57
+  Interpretation: AUC near 0.50 suggests weak discrimination. AUC far below 0.50 indicates the classifier ranks the classes in the reverse direction.
+  CAUTION: this can show missingness depends on OBSERVED variables; it cannot prove it does not depend on the missing PM2.5 value itself.
+
+Plots and report saved in C:\Users\jinxl\Documents\AeroGap\eda_out
