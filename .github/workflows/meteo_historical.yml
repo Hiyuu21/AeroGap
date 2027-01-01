@@ -1,0 +1,67 @@
+name: Open-Meteo historical weather
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: First UTC date (YYYY-MM-DD)
+        required: true
+        type: string
+      end_date:
+        description: Last UTC date, inclusive (YYYY-MM-DD)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meteo-historical-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Download historical weather for each station
+        env:
+          START_DATE: ${{ inputs.start_date }}
+          END_DATE: ${{ inputs.end_date }}
+        run: |
+          python - <<'PY'
+          import csv
+          import os
+          import subprocess
+          import sys
+          from datetime import date
+
+          start = date.fromisoformat(os.environ['START_DATE'])
+          end = date.fromisoformat(os.environ['END_DATE'])
+          if end < start:
+              raise SystemExit('end_date must be on or after start_date')
+          with open('data/metadata/stations.csv', newline='', encoding='utf-8-sig') as f:
+              for station in csv.DictReader(f):
+                  subprocess.run([
+                      sys.executable, 'scripts/fetch_historical_weather.py',
+                      '--station', station['location_id'],
+                      '--lat', station['latitude'], '--lon', station['longitude'],
+                      '--start', start.isoformat(), '--end', end.isoformat(),
+                  ], check=True)
+          PY
+      - name: Commit historical weather
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/raw/meteo/historical
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update Open-Meteo historical weather'
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" || exit 1
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 10
+          done
+          exit 1
