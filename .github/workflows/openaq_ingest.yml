@@ -13,9 +13,7 @@ jobs:
   ingest:
     runs-on: ubuntu-latest
     env:
-      # Klang Valley stations currently visible in OpenAQ Explorer.
-      # Add Singapore or Bangkok IDs later through repository variables if needed.
-      OPENAQ_LOCATION_IDS: "6551644,6308396"
+      OPENAQ_LOCATION_IDS: "6551644,6308396,3331918,3400978,6488126,6531214"
       OPENAQ_LOOKBACK_DAYS: "2"
 
     steps:
