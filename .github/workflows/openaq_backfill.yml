@@ -1,0 +1,44 @@
+name: OpenAQ December 2026 backfill
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openaq-december-backfill-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Retrieve December observations
+        env:
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+        run: python scripts/openaq_backfill.py
+      - name: Build separate weather analysis table
+        run: |
+          python scripts/merge_openaq_weather.py --start 2026-12-01 --end 2026-12-31 \
+            --openaq-input data/processed/openaq_hourly_pm25_backfilled_2026-12.csv \
+            --output "$RUNNER_TEMP/openaq_weather_hourly_2026-12_backfilled.csv"
+          cp "$RUNNER_TEMP/openaq_weather_hourly_2026-12_backfilled.csv" data/processed/
+      - name: Commit backfill outputs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/raw/openaq_backfill data/processed/openaq_hourly_pm25_backfilled_2026-12.csv \
+            data/processed/openaq_weather_hourly_2026-12_backfilled.csv reports/openaq_backfill_2026-12.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Backfill December OpenAQ observations and weather table'
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" || exit 1
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 10
+          done
+          exit 1

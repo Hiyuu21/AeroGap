@@ -1,4 +1,4 @@
-name: Open-Meteo historical weather
+xname: Open-Meteo historical weather
 
 on:
   workflow_dispatch:
