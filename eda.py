@@ -18,7 +18,7 @@ from scipy.stats import chi2_contingency
 from sklearn.ensemble import (HistGradientBoostingClassifier,
                               HistGradientBoostingRegressor)
 from sklearn.metrics import mean_absolute_error, roc_auc_score
-from statsmodels.tsa. stattools import adfuller, kpss
+from statsmodels.tsa.stattools import adfuller, kpss
 from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 
 from load import load, load_train_val_test
