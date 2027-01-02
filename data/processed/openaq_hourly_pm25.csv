@@ -53,6 +53,7 @@ location_id,sensor_id,sensor_name,parameter,units,datetime_utc,value,source
 3331918,11760952,pm25 µg/m³,pm25,µg/m³,2027-01-01T21:00:00Z,12.7,OpenAQ v3 /hours
 3331918,11760952,pm25 µg/m³,pm25,µg/m³,2027-01-01T22:00:00Z,12.7,OpenAQ v3 /hours
 3331918,11760952,pm25 µg/m³,pm25,µg/m³,2027-01-01T23:00:00Z,14.8,OpenAQ v3 /hours
+3331918,11760952,pm25 µg/m³,pm25,µg/m³,2027-01-02T00:00:00Z,24.1,OpenAQ v3 /hours
 3400978,12178404,pm25 µg/m³,pm25,µg/m³,2026-12-30T18:00:00Z,0.7,OpenAQ v3 /hours
 3400978,12178404,pm25 µg/m³,pm25,µg/m³,2026-12-30T19:00:00Z,0.0,OpenAQ v3 /hours
 3400978,12178404,pm25 µg/m³,pm25,µg/m³,2026-12-30T20:00:00Z,0.0,OpenAQ v3 /hours
@@ -107,6 +108,7 @@ location_id,sensor_id,sensor_name,parameter,units,datetime_utc,value,source
 3400978,12178404,pm25 µg/m³,pm25,µg/m³,2027-01-01T21:00:00Z,8.2,OpenAQ v3 /hours
 3400978,12178404,pm25 µg/m³,pm25,µg/m³,2027-01-01T22:00:00Z,7.0,OpenAQ v3 /hours
 3400978,12178404,pm25 µg/m³,pm25,µg/m³,2027-01-01T23:00:00Z,7.3,OpenAQ v3 /hours
+3400978,12178404,pm25 µg/m³,pm25,µg/m³,2027-01-02T00:00:00Z,10.9,OpenAQ v3 /hours
 6308396,15956119,pm25 µg/m³,pm25,µg/m³,2026-12-10T01:00:00Z,5.1,OpenAQ v3 /hours
 6308396,15956119,pm25 µg/m³,pm25,µg/m³,2026-12-10T02:00:00Z,4.4,OpenAQ v3 /hours
 6308396,15956119,pm25 µg/m³,pm25,µg/m³,2026-12-10T03:00:00Z,2.0,OpenAQ v3 /hours
@@ -229,6 +231,7 @@ location_id,sensor_id,sensor_name,parameter,units,datetime_utc,value,source
 6488126,17241860,pm25 µg/m³,pm25,µg/m³,2027-01-01T21:00:00Z,0.4,OpenAQ v3 /hours
 6488126,17241860,pm25 µg/m³,pm25,µg/m³,2027-01-01T22:00:00Z,0.6,OpenAQ v3 /hours
 6488126,17241860,pm25 µg/m³,pm25,µg/m³,2027-01-01T23:00:00Z,1.7,OpenAQ v3 /hours
+6488126,17241860,pm25 µg/m³,pm25,µg/m³,2027-01-02T00:00:00Z,2.0,OpenAQ v3 /hours
 6531214,17558116,pm25 µg/m³,pm25,µg/m³,2026-12-30T18:00:00Z,9.3,OpenAQ v3 /hours
 6531214,17558116,pm25 µg/m³,pm25,µg/m³,2026-12-30T19:00:00Z,3.3,OpenAQ v3 /hours
 6531214,17558116,pm25 µg/m³,pm25,µg/m³,2026-12-30T20:00:00Z,0.0,OpenAQ v3 /hours
@@ -282,6 +285,7 @@ location_id,sensor_id,sensor_name,parameter,units,datetime_utc,value,source
 6531214,17558116,pm25 µg/m³,pm25,µg/m³,2027-01-01T21:00:00Z,0.7,OpenAQ v3 /hours
 6531214,17558116,pm25 µg/m³,pm25,µg/m³,2027-01-01T22:00:00Z,1.0,OpenAQ v3 /hours
 6531214,17558116,pm25 µg/m³,pm25,µg/m³,2027-01-01T23:00:00Z,0.8,OpenAQ v3 /hours
+6531214,17558116,pm25 µg/m³,pm25,µg/m³,2027-01-02T00:00:00Z,0.4,OpenAQ v3 /hours
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2026-12-09T17:00:00Z,39.6,OpenAQ v3 /hours
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2026-12-09T18:00:00Z,48.6,OpenAQ v3 /hours
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2026-12-09T19:00:00Z,43.9,OpenAQ v3 /hours
@@ -841,3 +845,4 @@ location_id,sensor_id,sensor_name,parameter,units,datetime_utc,value,source
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2027-01-01T21:00:00Z,54.4,OpenAQ v3 /hours
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2027-01-01T22:00:00Z,65.8,OpenAQ v3 /hours
 6551644,17767759,pm25 µg/m³,pm25,µg/m³,2027-01-01T23:00:00Z,49.5,OpenAQ v3 /hours
+6551644,17767759,pm25 µg/m³,pm25,µg/m³,2027-01-02T00:00:00Z,59.9,OpenAQ v3 /hours
