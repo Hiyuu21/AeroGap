@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       start_date:
-        description: First UTC date (YYYY-MM-DD)
-        required: true
+        description: Optional first UTC date (YYYY-MM-DD); leave both dates blank for the last 7 complete UTC days
+        required: false
         type: string
       end_date:
-        description: Last UTC date, inclusive (YYYY-MM-DD)
-        required: true
+        description: Optional last UTC date, inclusive (YYYY-MM-DD)
+        required: false
         type: string
 
 permissions:
@@ -37,12 +37,22 @@ jobs:
           import os
           import subprocess
           import sys
-          from datetime import date
+          from datetime import date, datetime, timedelta, timezone
 
-          start = date.fromisoformat(os.environ['START_DATE'])
-          end = date.fromisoformat(os.environ['END_DATE'])
+          start_input = os.environ.get('START_DATE', '').strip()
+          end_input = os.environ.get('END_DATE', '').strip()
+          if bool(start_input) != bool(end_input):
+              raise SystemExit('Provide both dates or leave both blank')
+          if start_input:
+              start = date.fromisoformat(start_input)
+              end = date.fromisoformat(end_input)
+          else:
+              today = datetime.now(timezone.utc).date()
+              start = today - timedelta(days=7)
+              end = today - timedelta(days=1)
           if end < start:
               raise SystemExit('end_date must be on or after start_date')
+          print(f'Collecting historical weather from {start} through {end} UTC')
           with open('data/metadata/stations.csv', newline='', encoding='utf-8-sig') as f:
               for station in csv.DictReader(f):
                   subprocess.run([
